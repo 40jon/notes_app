@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>First Notes App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <h1>My Notes App</h1>
+
+    <form method="POST">
+      <input type="text" name="note" placeholder="Type a note" required>
+       <button type="submit" name="add">Add NEW note</button>
+      <button type="submit" name="clear">Clear all</button>
+    </form>
+
+    <ul>
+      {% for n in notes %}
+  <li>
+    {{ n }}
+    <form method="POST" style="display:inline;">
+      <input type="hidden" name="delete_index" value="{{ loop.index0 }}">
+      <button type="submit" name="delete">Delete</button>
+    </form>
+  </li>
+{% endfor %}
+    </ul>
+  </body>
+</html>
